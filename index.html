@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SimpDev</title>
+</head>
+<body>
+
+  <iframe 
+    src="https://script.google.com/macros/s/AKfycbx45K5RXqv9DjTFVIebsSgHRZNCmJaIQ-ikeEGm8fz_k-zxGwk6p8F1F_0K9qJcyxE/exec"
+    allowfullscreen="true"
+    style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: none;">
+  </iframe>
+
+  <script>
+    /* ===============================
+       FULLSCREEN AUTOMÁTICO
+    =============================== */
+    window.onload = function () {
+      const iframe = document.querySelector('iframe');
+      if (iframe.requestFullscreen) {
+        iframe.requestFullscreen().catch(() => {});
+      }
+    };
+
+    /* ===============================
+       BLOQUEIO BOTÃO DIREITO
+    =============================== */
+    document.addEventListener('contextmenu', function (e) {
+      e.preventDefault();
+      return false;
+    });
+
+    /* ===============================
+       BLOQUEIO TECLAS DE INSPEÇÃO
+    =============================== */
+    document.addEventListener('keydown', function (e) {
+
+      // F12
+      if (e.key === "F12") {
+        e.preventDefault();
+        return false;
+      }
+
+      // Ctrl+Shift+I / Ctrl+Shift+J
+      if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) {
+        e.preventDefault();
+        return false;
+      }
+
+      // Ctrl+U (ver código-fonte)
+      if (e.ctrlKey && e.key === 'u') {
+        e.preventDefault();
+        return false;
+      }
+    });
+  </script>
+
+</body>
+</html>
