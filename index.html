@@ -15,7 +15,6 @@
   </style>
 </head>
 <body>
-  <button id="fsBtn">Tela cheia</button>
 
   <iframe
     id="appFrame"
@@ -25,15 +24,6 @@
   </iframe>
 
   <script>
-    document.getElementById('fsBtn').addEventListener('click', async () => {
-      const iframe = document.getElementById('appFrame');
-      try {
-        await iframe.requestFullscreen();
-      } catch (e) {
-        console.error(e);
-      }
-    });
-
     document.addEventListener('contextmenu', e => e.preventDefault());
   </script>
 </body>
